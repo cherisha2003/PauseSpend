@@ -119,11 +119,14 @@ export default function SetupScreen() {
   }
 
   function handleContinue() {
-    setShowErrors(true);
+  setShowErrors(true);
 
-    if (!formIsValid) {
-      return;
-    }
+  if (!formIsValid) {
+    return;
+  }
+
+  router.push("/bills");
+
 
     /*
      * We will connect this button to the bills setup screen

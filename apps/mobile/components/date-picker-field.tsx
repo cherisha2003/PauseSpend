@@ -20,6 +20,8 @@ type DatePickerFieldProps = {
   value: string;
   onChange: (value: string) => void;
   hasError?: boolean;
+  label?: string;
+  placeholder?: string;
 };
 
 const weekDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -92,15 +94,20 @@ export function DatePickerField({
   value,
   onChange,
   hasError = false,
+  label = "Next income date",
+  placeholder = "Choose a date",
 }: DatePickerFieldProps) {
   const today = startOfDay(new Date());
   const savedDate = parseDate(value);
-
   const initialMonth = savedDate ?? today;
 
   const [isOpen, setIsOpen] = useState(false);
   const [visibleMonth, setVisibleMonth] = useState(
-    new Date(initialMonth.getFullYear(), initialMonth.getMonth(), 1),
+    new Date(
+      initialMonth.getFullYear(),
+      initialMonth.getMonth(),
+      1,
+    ),
   );
 
   const calendarDays = useMemo(() => {
@@ -134,7 +141,11 @@ export function DatePickerField({
     const dateToShow = savedDate ?? today;
 
     setVisibleMonth(
-      new Date(dateToShow.getFullYear(), dateToShow.getMonth(), 1),
+      new Date(
+        dateToShow.getFullYear(),
+        dateToShow.getMonth(),
+        1,
+      ),
     );
 
     setIsOpen(true);
@@ -178,7 +189,7 @@ export function DatePickerField({
   return (
     <>
       <Pressable
-        accessibilityLabel="Choose next income date"
+        accessibilityLabel={`Choose ${label.toLowerCase()}`}
         accessibilityRole="button"
         onPress={openCalendar}
         style={({ pressed }) => [
@@ -199,7 +210,7 @@ export function DatePickerField({
             !value && styles.placeholderText,
           ]}
         >
-          {value || "Choose a date"}
+          {value || placeholder}
         </Text>
 
         <Ionicons
@@ -226,7 +237,7 @@ export function DatePickerField({
             <View style={styles.modalHeader}>
               <View>
                 <Text style={styles.modalEyebrow}>
-                  NEXT INCOME DATE
+                  {label.toUpperCase()}
                 </Text>
 
                 <Text style={styles.modalTitle}>
@@ -336,8 +347,11 @@ export function DatePickerField({
                       style={({ pressed }) => [
                         styles.dayButton,
                         isToday && styles.todayButton,
-                        isSelected && styles.selectedDayButton,
-                        pressed && !isPast && styles.pressed,
+                        isSelected &&
+                          styles.selectedDayButton,
+                        pressed &&
+                          !isPast &&
+                          styles.pressed,
                       ]}
                     >
                       <Text
@@ -345,7 +359,8 @@ export function DatePickerField({
                           styles.dayText,
                           isPast && styles.pastDayText,
                           isToday && styles.todayText,
-                          isSelected && styles.selectedDayText,
+                          isSelected &&
+                            styles.selectedDayText,
                         ]}
                       >
                         {date.getDate()}
