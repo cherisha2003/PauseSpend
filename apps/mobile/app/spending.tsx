@@ -134,17 +134,14 @@ export default function SpendingScreen() {
   }
 
   function handleContinue() {
-    setShowErrors(true);
+  setShowErrors(true);
 
-    if (!limitIsValid) {
-      return;
-    }
-
-    /*
-     * Step 4 will be connected after this screen is complete.
-     * The spending preferences will later be saved securely.
-     */
+  if (!limitIsValid) {
+    return;
   }
+
+  router.push("/protection");
+}
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "bottom"]}>
