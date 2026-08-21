@@ -148,11 +148,8 @@ export default function BillsScreen() {
   }
 
   function continueToNextStep() {
-    /*
-     * Step 3 will be connected after this screen is complete.
-     * Bills will later be saved securely to the backend.
-     */
-  }
+  router.push("/spending");
+}
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "bottom"]}>
