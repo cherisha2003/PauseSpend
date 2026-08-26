@@ -95,11 +95,8 @@ export default function ProtectionScreen() {
   const selectedPreview = previewContent[protectionLevel];
 
   function handleContinue() {
-    /*
-     * Step 5 will be connected after this screen is complete.
-     * The selected protection level will later be saved securely.
-     */
-  }
+  router.push("/finish");
+}
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "bottom"]}>
