@@ -81,12 +81,8 @@ const laterOptions: LaterOption[] = [
 
 export default function FinishScreen() {
   function handleFinish() {
-    /*
-     * The main dashboard will be connected in the next milestone.
-     * Onboarding data will later be persisted securely before
-     * navigation occurs.
-     */
-  }
+  router.replace("/(tabs)");
+}
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "bottom"]}>
